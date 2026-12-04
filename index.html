@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversor &amp; Compactador de Vídeo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="badge">100% Local no Navegador</div>
+      <h1>Conversor &amp; Compactador de Vídeo</h1>
+      <p class="subtitle">
+        Converta <strong>MOV</strong> para <strong>MP4</strong> ou <strong>GIF</strong>, ou compacte seus vídeos mantendo o formato original — sem enviar nada para servidores.
+      </p>
+    </header>
+
+    <main class="card">
+      <!-- Drop Zone -->
+      <section id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Selecionar ou arrastar arquivo de vídeo">
+        <input id="file-input" type="file" accept=".mov,.mp4,.webm,.mkv,.avi,.m4v,.gif,video/*,image/gif" hidden />
+        <div class="drop-zone-content">
+          <div class="upload-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+          </div>
+          <p class="drop-title">Arraste seu vídeo aqui ou <span class="link-like">clique para escolher</span></p>
+          <p class="drop-hint">Suporta .MOV, .MP4, .WEBM, .MKV, .AVI e .GIF</p>
+        </div>
+      </section>
+
+      <!-- Selected File Info -->
+      <section id="file-info" class="file-info hidden">
+        <div class="file-meta">
+          <div class="file-badge" id="file-ext-badge">MOV</div>
+          <div class="file-details">
+            <strong id="file-name">video.mov</strong>
+            <span id="file-size">0 MB</span>
+          </div>
+          <button id="clear-file-btn" type="button" class="btn-ghost" title="Trocar arquivo">Trocar</button>
+        </div>
+      </section>
+
+      <!-- Configuration -->
+      <section id="controls-section" class="controls hidden">
+        <div class="control-group">
+          <label class="group-label">1. Formato de saída</label>
+          <div class="segmented-grid" id="format-options">
+            <button type="button" class="option-card active" data-format="mp4">
+              <span class="option-title">MP4</span>
+              <span class="option-desc">Alta compatibilidade (H.264)</span>
+            </button>
+            <button type="button" class="option-card" data-format="gif">
+              <span class="option-title">GIF</span>
+              <span class="option-desc">Animação com paleta otimizada</span>
+            </button>
+            <button type="button" class="option-card" data-format="keep">
+              <span class="option-title">Manter formato</span>
+              <span class="option-desc" id="keep-format-desc">Apenas compactar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="group-label">2. Nível de compactação</label>
+          <div class="preset-grid" id="preset-options">
+            <button type="button" class="preset-btn" data-preset="none" id="preset-none-btn">
+              <span class="preset-title">Sem compactação</span>
+              <span class="preset-desc">Qualidade máxima</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="low">
+              <span class="preset-title">Leve</span>
+              <span class="preset-desc">Alta qualidade</span>
+            </button>
+            <button type="button" class="preset-btn active" data-preset="medium">
+              <span class="preset-title">Média</span>
+              <span class="preset-desc">Equilibrada</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="high">
+              <span class="preset-title">Forte</span>
+              <span class="preset-desc">Menor tamanho</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="custom">
+              <span class="preset-title">Personalizada</span>
+              <span class="preset-desc">Ajuste manual</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom Compression Options -->
+        <div id="custom-options" class="custom-panel hidden">
+          <div class="custom-row" id="crf-row">
+            <div class="custom-label-wrap">
+              <label for="crf-slider">Qualidade (CRF): <strong id="crf-value">26</strong></label>
+              <span class="hint">Menor = mais qualidade / Maior = arquivo menor</span>
+            </div>
+            <input id="crf-slider" type="range" min="16" max="38" value="26" />
+          </div>
+
+          <div class="custom-grid">
+            <div class="field">
+              <label for="resolution-select">Resolução máxima</label>
+              <select id="resolution-select">
+                <option value="original">Original</option>
+                <option value="1080">1080p (Full HD)</option>
+                <option value="720" selected>720p (HD)</option>
+                <option value="480">480p</option>
+                <option value="360">360p</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fps-select">Taxa de quadros (FPS)</label>
+              <select id="fps-select">
+                <option value="original">Original</option>
+                <option value="30">30 FPS</option>
+                <option value="24">24 FPS</option>
+                <option value="15">15 FPS (ideal p/ GIF)</option>
+                <option value="12">12 FPS</option>
+                <option value="10">10 FPS</option>
+                <option value="8">8 FPS</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="checkbox-row" id="strip-audio-row">
+            <input type="checkbox" id="strip-audio" />
+            <span>Remover faixa de áudio (reduz ainda mais o tamanho)</span>
+          </label>
+        </div>
+
+        <div class="action-bar">
+          <button id="convert-btn" type="button" class="btn-primary">
+            Converter e Compactar
+          </button>
+        </div>
+      </section>
+
+      <!-- Progress -->
+      <section id="progress-section" class="progress-section hidden">
+        <div class="progress-header">
+          <span id="progress-status">Preparando FFmpeg...</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <details class="log-details">
+          <summary>Ver logs técnicos</summary>
+          <pre id="ffmpeg-logs" class="ffmpeg-logs"></pre>
+        </details>
+      </section>
+
+      <!-- Error Banner -->
+      <section id="error-section" class="error-banner hidden" role="alert">
+        <strong>Erro:</strong> <span id="error-message"></span>
+      </section>
+
+      <!-- Result -->
+      <section id="result-section" class="result-section hidden">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Original</span>
+            <strong id="stat-original">0 MB</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Resultado</span>
+            <strong id="stat-output">0 MB</strong>
+          </div>
+          <div class="stat-box highlight">
+            <span class="stat-label">Diferença</span>
+            <strong id="stat-savings">0%</strong>
+          </div>
+        </div>
+
+        <div class="preview-container" id="preview-container"></div>
+
+        <div class="result-actions">
+          <a id="download-btn" class="btn-primary" download>Baixar arquivo</a>
+          <button id="reset-btn" type="button" class="btn-secondary">Converter outro</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Processamento 100% client-side com <a href="https://ffmpegwasm.netlify.app/" target="_blank" rel="noopener noreferrer">FFmpeg.wasm</a>. Compatível com GitHub Pages.</p>
+    </footer>
+  </div>
+
+  <script src="vendor/ffmpeg.js"></script>
+  <script src="vendor/ffmpeg-util.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
